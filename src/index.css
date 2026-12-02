@@ -1,0 +1,733 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-handwriting: "Caveat", cursive;
+}
+
+:root {
+  --sky-mist: #f4faff;
+  --sky-pale: #e3f2fd;
+  --sky-soft: #bae6fd;
+  --sky-accent: #38bdf8;
+  --blue-cerulean: #2b7bbb;
+  --blue-royal: #15539e;
+  --blue-deep: #0b346b;
+  --pure-white: #ffffff;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: radial-gradient(circle at 18% 18%, #ffffff 0%, #eff7ff 38%, #dceeff 78%, #cbe4ff 100%);
+  color: var(--blue-deep);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom keyframe choreography using compositor properties only */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(1.5deg);
+  }
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes petalDrift {
+  0% {
+    transform: translate3d(0, -12px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.45;
+  }
+  80% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translate3d(24px, 68px, 0) rotate(28deg);
+    opacity: 0;
+  }
+}
+
+@keyframes wingFlapLeft {
+  0%, 100% {
+    transform: scaleX(1) rotate(0deg);
+  }
+  50% {
+    transform: scaleX(0.3) rotate(-7deg);
+  }
+}
+
+@keyframes wingFlapRight {
+  0%, 100% {
+    transform: scaleX(1) rotate(0deg);
+  }
+  50% {
+    transform: scaleX(0.3) rotate(7deg);
+  }
+}
+
+@keyframes cocoonSway {
+  0%, 100% {
+    transform: rotate(-2.8deg);
+  }
+  50% {
+    transform: rotate(2.8deg);
+  }
+}
+
+@keyframes blossomBreathe {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.022) rotate(1.2deg);
+  }
+}
+
+@keyframes subtlePulse {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.05);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6.5s ease-in-out infinite;
+}
+
+.animate-float-gentle {
+  animation: floatGentle 4.4s ease-in-out infinite;
+}
+
+.animate-petal-drift {
+  animation: petalDrift 8.5s ease-in-out infinite;
+}
+
+.animate-cocoon-sway {
+  transform-origin: 160px 38px;
+  animation: cocoonSway 4.4s ease-in-out infinite;
+}
+
+.animate-blossom-breathe {
+  transform-origin: 160px 160px;
+  animation: blossomBreathe 4.8s ease-in-out infinite;
+}
+
+.animate-wing-left-gentle {
+  transform-origin: 100px 100px;
+  animation: wingFlapLeft 2.6s ease-in-out infinite;
+}
+
+.animate-wing-right-gentle {
+  transform-origin: 100px 100px;
+  animation: wingFlapRight 2.6s ease-in-out infinite;
+}
+
+.animate-wing-left-flight {
+  transform-origin: 100px 100px;
+  animation: wingFlapLeft 0.58s ease-in-out infinite;
+}
+
+.animate-wing-right-flight {
+  transform-origin: 100px 100px;
+  animation: wingFlapRight 0.58s ease-in-out infinite;
+}
+
+.animate-subtle-pulse {
+  animation: subtlePulse 2.6s ease-in-out infinite;
+}
+
+@keyframes catLegFrontBack {
+  0%, 100% {
+    transform: rotate(-16deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(16deg) translateY(-2px);
+  }
+}
+
+@keyframes catLegOpposite {
+  0%, 100% {
+    transform: rotate(16deg) translateY(-2px);
+  }
+  50% {
+    transform: rotate(-16deg) translateY(0px);
+  }
+}
+
+@keyframes catTailWave {
+  0%, 100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(12deg);
+  }
+}
+
+@keyframes catBodyBob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+
+@keyframes catBlink {
+  0%, 92%, 100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes heartFloat {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(4px, -14px, 0) scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes heartPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.045);
+  }
+}
+
+@keyframes inputShake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-8px);
+  }
+  40% {
+    transform: translateX(8px);
+  }
+  60% {
+    transform: translateX(-6px);
+  }
+  80% {
+    transform: translateX(5px);
+  }
+}
+
+@keyframes catHeadNod {
+  0%, 100% {
+    transform: rotate(-1.5deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(2.2deg) translateY(-1px);
+  }
+}
+
+.animate-cat-leg-a {
+  transform-origin: center top;
+  animation: catLegFrontBack 0.72s ease-in-out infinite;
+}
+
+.animate-cat-leg-b {
+  transform-origin: center top;
+  animation: catLegOpposite 0.72s ease-in-out infinite;
+}
+
+.animate-cat-tail {
+  transform-origin: 54px 104px;
+  animation: catTailWave 1.8s ease-in-out infinite;
+}
+
+.animate-cat-bob {
+  animation: catBodyBob 0.36s ease-in-out infinite;
+}
+
+.animate-cat-head {
+  transform-origin: 139px 78px;
+  animation: catHeadNod 2.1s ease-in-out infinite;
+}
+
+.cat-walk-paused .animate-cat-leg-a,
+.cat-walk-paused .animate-cat-leg-b,
+.cat-walk-paused .animate-cat-bob {
+  animation: none;
+  transform: none;
+}
+
+.animate-cat-blink {
+  transform-origin: center;
+  animation: catBlink 4.2s ease-in-out infinite;
+}
+
+.animate-heart-float {
+  animation: heartFloat 3.6s ease-in-out infinite;
+}
+
+.animate-heart-pulse {
+  animation: heartPulse 2.4s ease-in-out infinite;
+}
+
+.animate-input-shake {
+  animation: inputShake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes twinkleSoft {
+  0%, 100% {
+    opacity: 0.28;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 0.88;
+    transform: scale(1.16);
+  }
+}
+
+@keyframes candleFlameFlicker {
+  0%, 100% {
+    transform: scaleY(1) scaleX(1) rotate(-1.5deg);
+  }
+  25% {
+    transform: scaleY(1.09) scaleX(0.94) rotate(2deg);
+  }
+  50% {
+    transform: scaleY(0.94) scaleX(1.05) rotate(-2.5deg);
+  }
+  75% {
+    transform: scaleY(1.06) scaleX(0.96) rotate(1.5deg);
+  }
+}
+
+@keyframes candleSmokeRise {
+  0% {
+    transform: translate3d(0, 2px, 0) scale(0.65);
+    opacity: 0;
+  }
+  22% {
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate3d(8px, -36px, 0) scale(1.35);
+    opacity: 0;
+  }
+}
+
+@keyframes wishHeartFloat {
+  0% {
+    transform: translate3d(0, 12px, 0) scale(0.65);
+    opacity: 0;
+  }
+  22% {
+    opacity: 0.92;
+  }
+  80% {
+    opacity: 0.82;
+  }
+  100% {
+    transform: translate3d(6px, -68px, 0) scale(1.06);
+    opacity: 0;
+  }
+}
+
+.animate-twinkle-soft {
+  animation: twinkleSoft 4.2s ease-in-out infinite;
+}
+
+.animate-candle-flame {
+  transform-origin: center bottom;
+  animation: candleFlameFlicker 1.45s ease-in-out infinite;
+}
+
+.animate-candle-smoke {
+  animation: candleSmokeRise 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-wish-heart-float {
+  animation: wishHeartFloat 3.1s ease-in-out infinite;
+}
+
+@keyframes boyWalkStep {
+  0%, 100% {
+    transform: translateY(0px) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(1.5deg);
+  }
+}
+
+@keyframes boyEatBounce {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-3px) rotate(-2deg);
+  }
+}
+
+@keyframes boyChewMouth {
+  0%, 100% {
+    transform: scaleY(0.55) scaleX(1.06);
+  }
+  50% {
+    transform: scaleY(1.18) scaleX(0.92);
+  }
+}
+
+.animate-boy-walk {
+  animation: boyWalkStep 0.42s ease-in-out infinite;
+}
+
+.animate-boy-eat {
+  animation: boyEatBounce 0.56s ease-in-out infinite;
+}
+
+.animate-boy-chew {
+  transform-origin: center;
+  animation: boyChewMouth 0.38s ease-in-out infinite;
+}
+
+@keyframes gardenSoftFadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes gardenBudBloom {
+  0% {
+    opacity: 0;
+    transform: scale(0.16) rotate(-14deg);
+  }
+  58% {
+    opacity: 0.96;
+    transform: scale(1.04) rotate(2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes gardenStemDraw {
+  0% {
+    stroke-dashoffset: 480;
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.95;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes gardenLeafUnfold {
+  0% {
+    opacity: 0;
+    transform: scale(0.22) rotate(-16deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes gardenGentleSway {
+  0%, 100% {
+    transform: rotate(-1.8deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(2deg) translate3d(0, -4px, 0);
+  }
+}
+
+@keyframes gardenPetalSlowDrift {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -14px, 0) rotate(0deg);
+  }
+  18% {
+    opacity: 0.76;
+  }
+  80% {
+    opacity: 0.62;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(38px, 86px, 0) rotate(40deg);
+  }
+}
+
+@keyframes gardenMessageArrive {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.garden-fade-in {
+  opacity: 0;
+  animation: gardenSoftFadeIn var(--seq-dur, 0.9s) cubic-bezier(0.22, 1, 0.36, 1) var(--seq-delay, 0s) forwards;
+}
+
+.garden-bloom {
+  opacity: 0;
+  transform-origin: center;
+  animation: gardenBudBloom var(--seq-dur, 1.35s) cubic-bezier(0.22, 1, 0.36, 1) var(--seq-delay, 0.8s) forwards;
+}
+
+.garden-stem-path {
+  stroke-dasharray: 480;
+  stroke-dashoffset: 480;
+  opacity: 0;
+  animation: gardenStemDraw var(--seq-dur, 1.6s) cubic-bezier(0.37, 0, 0.25, 1) var(--seq-delay, 0.65s) forwards;
+}
+
+.garden-leaf {
+  opacity: 0;
+  transform-origin: center;
+  animation: gardenLeafUnfold var(--seq-dur, 0.95s) cubic-bezier(0.22, 1, 0.36, 1) var(--seq-delay, 1.2s) forwards;
+}
+
+.garden-sway {
+  transform-origin: center bottom;
+  animation: gardenGentleSway var(--sway-dur, 5.8s) ease-in-out var(--sway-delay, 2.6s) infinite;
+}
+
+.garden-breathe {
+  transform-origin: center center;
+  animation: blossomBreathe 5.4s ease-in-out var(--sway-delay, 3s) infinite;
+}
+
+.garden-petal-drift {
+  opacity: 0;
+  animation: gardenPetalSlowDrift var(--drift-dur, 11.5s) ease-in-out var(--seq-delay, 3.5s) infinite;
+}
+
+.garden-message-arrive {
+  opacity: 0;
+  animation: gardenMessageArrive 1.05s cubic-bezier(0.16, 1, 0.3, 1) 4.25s forwards;
+}
+
+@keyframes gardenLetterReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes gardenLetterShimmerSweep {
+  0% {
+    opacity: 0;
+    background-position: 150% 0;
+  }
+  25% {
+    opacity: 0.85;
+  }
+  75% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    background-position: -150% 0;
+  }
+}
+
+@keyframes gardenEmojiBounceIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 9px, 0) scale(0.9);
+  }
+  46% {
+    opacity: 1;
+    transform: translate3d(0, -5px, 0) scale(1.07);
+  }
+  72% {
+    opacity: 1;
+    transform: translate3d(0, 1.5px, 0) scale(0.985);
+  }
+  88% {
+    opacity: 1;
+    transform: translate3d(0, -1px, 0) scale(1.015);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes gardenTextGentleFloat {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -3.5px, 0);
+  }
+}
+
+.garden-letter {
+  position: relative;
+  display: inline-block;
+  opacity: 0;
+  animation: gardenLetterReveal 0.58s cubic-bezier(0.22, 1, 0.36, 1) var(--letter-delay, 2.15s) forwards;
+}
+
+.garden-letter[data-char]::after {
+  content: attr(data-char);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  text-shadow: none;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  background-image: linear-gradient(
+    110deg,
+    rgba(56, 189, 248, 0) 10%,
+    rgba(56, 189, 248, 0.58) 38%,
+    rgba(186, 230, 253, 0.92) 50%,
+    rgba(56, 189, 248, 0.58) 62%,
+    rgba(56, 189, 248, 0) 90%
+  );
+  background-size: 260% 100%;
+  background-repeat: no-repeat;
+  opacity: 0;
+  animation: gardenLetterShimmerSweep 0.52s cubic-bezier(0.35, 0, 0.25, 1) var(--shimmer-delay, 4.2s) 1 forwards;
+}
+
+.garden-emoji-arrive {
+  display: inline-block;
+  opacity: 0;
+  transform-origin: center bottom;
+  animation: gardenEmojiBounceIn 0.82s cubic-bezier(0.22, 1, 0.36, 1) 3.72s forwards;
+}
+
+.garden-text-float {
+  animation: gardenTextGentleFloat 5.8s ease-in-out 4.75s infinite;
+}
+
+.stationery-paper-texture {
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(rgba(186, 230, 253, 0.16) 1px, transparent 0),
+    linear-gradient(180deg, rgba(244, 250, 255, 0.45) 0%, rgba(255, 255, 255, 0.95) 22%, rgba(255, 255, 255, 1) 82%, rgba(244, 250, 255, 0.45) 100%);
+  background-size: 22px 22px, 100% 100%;
+}
+
+/* Custom hairline blue scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #eaf5ff;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #93c5fd;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3b82f6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-float-gentle,
+  .animate-petal-drift,
+  .animate-cocoon-sway,
+  .animate-blossom-breathe,
+  .animate-wing-left-gentle,
+  .animate-wing-right-gentle,
+  .animate-wing-left-flight,
+  .animate-wing-right-flight,
+  .animate-subtle-pulse,
+  .animate-cat-leg-a,
+  .animate-cat-leg-b,
+  .animate-cat-tail,
+  .animate-cat-bob,
+  .animate-cat-head,
+  .animate-cat-blink,
+  .animate-heart-float,
+  .animate-heart-pulse,
+  .animate-input-shake,
+  .animate-twinkle-soft,
+  .animate-candle-flame,
+  .animate-candle-smoke,
+  .animate-wish-heart-float,
+  .animate-boy-walk,
+  .animate-boy-eat,
+  .animate-boy-chew,
+  .garden-fade-in,
+  .garden-bloom,
+  .garden-stem-path,
+  .garden-leaf,
+  .garden-sway,
+  .garden-breathe,
+  .garden-petal-drift,
+  .garden-message-arrive,
+  .garden-letter,
+  .garden-letter[data-char]::after,
+  .garden-emoji-arrive,
+  .garden-text-float {
+    animation: none !important;
+  }
+
+  .garden-fade-in,
+  .garden-bloom,
+  .garden-leaf,
+  .garden-message-arrive,
+  .garden-letter,
+  .garden-emoji-arrive {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .garden-letter[data-char]::after {
+    opacity: 0 !important;
+    display: none !important;
+  }
+
+  .garden-stem-path {
+    opacity: 1 !important;
+    stroke-dashoffset: 0 !important;
+  }
+}

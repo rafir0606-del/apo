@@ -1,0 +1,6 @@
+{
+  "name": "Happy Birthday Aparajita — Blue Spider Lily",
+  "description": "An interactive Blue Spider Lily birthday story and personal letter crafted for Aparajita (Apo).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
